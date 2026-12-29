@@ -1,0 +1,189 @@
+name: workspace-guard
+version: 0.1.0
+description: Google Workspace reads and single-use write approvals in Hermes chat.
+author: DEADSEC-SECURITY
+requires_hermes: '>=1.1.2'
+requires_env:
+  - name: WORKSPACE_GUARD_CLIENT_ID
+    description: Google Desktop OAuth client ID
+  - name: WORKSPACE_GUARD_CLIENT_SECRET
+    description: Google Desktop OAuth client secret
+    secret: true
+config_schema:
+  gmail:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Gmail
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+  calendar:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Calendar
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+  contacts:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Contacts
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+  drive:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Drive
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+  docs:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Docs
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+  sheets:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Sheets
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+  slides:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Slides
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+  tasks:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Tasks
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+  meet:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Meet
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+  chat:
+    type: str
+    choices:
+      - 'off'
+      - read
+      - ask
+    default: ask
+    label: Chat
+    description: Off, automatic reads only, or reads plus a chat decision on every change.
+oauth:
+  - id: primary
+    authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+    token_url: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/userinfo.email
+      - https://www.googleapis.com/auth/gmail.modify
+      - https://www.googleapis.com/auth/calendar.events
+      - https://www.googleapis.com/auth/contacts
+      - https://www.googleapis.com/auth/drive
+      - https://www.googleapis.com/auth/tasks
+      - https://www.googleapis.com/auth/meetings.space.readonly
+      - https://www.googleapis.com/auth/meetings.space.created
+    client_id_env: WORKSPACE_GUARD_CLIENT_ID
+    client_secret_env: WORKSPACE_GUARD_CLIENT_SECRET
+    hosts:
+      - www.googleapis.com
+      - gmail.googleapis.com
+      - people.googleapis.com
+      - tasks.googleapis.com
+      - meet.googleapis.com
+      - sheets.googleapis.com
+      - docs.googleapis.com
+      - slides.googleapis.com
+    authorize_params:
+      access_type: offline
+      prompt: consent select_account
+  - id: primary-chat
+    authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+    token_url: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/userinfo.email
+      - https://www.googleapis.com/auth/chat.spaces.readonly
+      - https://www.googleapis.com/auth/chat.messages
+    client_id_env: WORKSPACE_GUARD_CLIENT_ID
+    client_secret_env: WORKSPACE_GUARD_CLIENT_SECRET
+    hosts:
+      - www.googleapis.com
+      - chat.googleapis.com
+    authorize_params:
+      access_type: offline
+      prompt: consent select_account
+  - id: secondary
+    authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+    token_url: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/userinfo.email
+      - https://www.googleapis.com/auth/gmail.modify
+      - https://www.googleapis.com/auth/calendar.events
+      - https://www.googleapis.com/auth/contacts
+      - https://www.googleapis.com/auth/drive
+      - https://www.googleapis.com/auth/tasks
+      - https://www.googleapis.com/auth/meetings.space.readonly
+      - https://www.googleapis.com/auth/meetings.space.created
+    client_id_env: WORKSPACE_GUARD_CLIENT_ID
+    client_secret_env: WORKSPACE_GUARD_CLIENT_SECRET
+    hosts:
+      - www.googleapis.com
+      - gmail.googleapis.com
+      - people.googleapis.com
+      - tasks.googleapis.com
+      - meet.googleapis.com
+      - sheets.googleapis.com
+      - docs.googleapis.com
+      - slides.googleapis.com
+    authorize_params:
+      access_type: offline
+      prompt: consent select_account
+  - id: secondary-chat
+    authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+    token_url: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/userinfo.email
+      - https://www.googleapis.com/auth/chat.spaces.readonly
+      - https://www.googleapis.com/auth/chat.messages
+    client_id_env: WORKSPACE_GUARD_CLIENT_ID
+    client_secret_env: WORKSPACE_GUARD_CLIENT_SECRET
+    hosts:
+      - www.googleapis.com
+      - chat.googleapis.com
+    authorize_params:
+      access_type: offline
+      prompt: consent select_account
+provides_tools:
+  - workspace_catalog
+  - workspace_propose
+  - workspace_read
